@@ -1,0 +1,249 @@
+/* ============================================================
+   SyauqiPro — Design System
+   Single source of truth for all visual tokens.
+   Reference: design-brief.md ("operational darkness").
+   Tailwind (CDN) colour tokens map onto these CSS variables,
+   so NO hex value should ever appear outside :root.
+   ============================================================ */
+
+:root {
+  /* Colours — Background */
+  --color-abyss: #0A0A0F;
+  --color-void: #111118;
+  --color-steel: #1A1A28;
+  --color-mist: #2A2A3E;
+
+  /* Colours — Text */
+  --color-blade: #E8E8F0;
+  --color-ash: #8888A8;
+  --color-ghost: #4A4A6A;
+
+  /* Colours — Accent */
+  --color-gold: #C9A84C;
+  --color-gold-light: #E8C96A;
+
+  /* Colours — Status */
+  --color-danger: #C84B4B;
+  --color-danger-light: #FF6B6B;
+  --color-success: #4B9E8E;
+  --color-success-light: #6BBFB0;
+  --color-info: #4B72C8;
+  --color-info-light: #6B92E8;
+
+  /* XP / level tiers */
+  --color-iron: #8888A8;
+  --color-bronze: #A0785A;
+  --color-silver: #B8B8D0;
+
+  /* Typography */
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Borders */
+  --border-default: 1px solid var(--color-mist);
+  --border-strong: 1px solid var(--color-ghost);
+  --border-gold: 1px solid var(--color-gold);
+  --border-accent-gold: 3px solid var(--color-gold);
+  --border-accent-danger: 3px solid var(--color-danger);
+  --border-accent-success: 3px solid var(--color-success);
+
+  /* Shadows */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-gold: 0 0 12px rgba(201, 168, 76, 0.2);
+}
+
+/* ---- Base ------------------------------------------------- */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--color-abyss);
+  color: var(--color-blade);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle tactical dot grid on the main background only */
+.bg-tactical {
+  background-color: var(--color-abyss);
+  background-image: radial-gradient(rgba(42, 42, 62, 0.3) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.font-mono { font-family: var(--font-mono); }
+
+a { color: var(--color-info-light); text-decoration: none; }
+a:hover { color: var(--color-gold-light); }
+
+::placeholder { color: var(--color-ghost); }
+
+/* Type scale */
+.text-xs  { font-size: 11px; }
+.text-sm  { font-size: 13px; }
+.text-base{ font-size: 15px; }
+.text-md  { font-size: 17px; }
+.text-lg  { font-size: 20px; }
+.text-xl  { font-size: 24px; }
+.text-2xl { font-size: 32px; }
+.text-3xl { font-size: 48px; }
+
+/* ---- Cards & surfaces ------------------------------------- */
+
+.card {
+  background: var(--color-void);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.card--active {
+  border-left: var(--border-accent-gold);
+  background: var(--color-steel);
+}
+.card--overdue { border-left: var(--border-accent-danger); }
+.card--done    { border-left: var(--border-accent-success); opacity: 0.6; }
+
+.surface {
+  background: var(--color-void);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+/* ---- Buttons ---------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: var(--border-default);
+  background: var(--color-steel);
+  color: var(--color-blade);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn:hover { border-color: var(--color-ghost); background: var(--color-mist); }
+
+.btn-gold {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-abyss);
+}
+.btn-gold:hover { background: var(--color-gold-light); border-color: var(--color-gold-light); color: var(--color-abyss); }
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--color-danger);
+  color: var(--color-danger-light);
+}
+.btn-danger:hover { background: var(--color-danger); color: var(--color-blade); }
+
+.btn-ghost { background: transparent; border-color: transparent; color: var(--color-ash); }
+.btn-ghost:hover { color: var(--color-blade); background: var(--color-steel); }
+
+/* ---- Inputs ----------------------------------------------- */
+
+.input {
+  width: 100%;
+  background: var(--color-steel);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-blade);
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 11px 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.input:focus { border-color: var(--color-gold); box-shadow: var(--shadow-gold); }
+
+/* ---- Badges / pills --------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  border: var(--border-default);
+  color: var(--color-ash);
+}
+.badge-gold    { color: var(--color-gold);    border-color: var(--color-gold); }
+.badge-danger  { color: var(--color-danger-light); border-color: var(--color-danger); }
+.badge-success { color: var(--color-success-light); border-color: var(--color-success); }
+.badge-info    { color: var(--color-info-light); border-color: var(--color-info); }
+
+/* ---- XP bar ----------------------------------------------- */
+
+.xp-track {
+  height: 8px;
+  width: 100%;
+  background: var(--color-steel);
+  border: var(--border-default);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.xp-fill {
+  height: 100%;
+  background: var(--color-gold);
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- Signature: glitch micro-animation (celebration only) -- */
+
+@keyframes syauqi-glitch {
+  0%   { transform: translate(0); text-shadow: none; }
+  20%  { transform: translate(-2px, 1px); text-shadow: 1px 0 var(--color-danger-light), -1px 0 var(--color-info-light); }
+  40%  { transform: translate(2px, -1px); text-shadow: -1px 0 var(--color-gold-light), 1px 0 var(--color-success-light); }
+  60%  { transform: translate(-1px, 0); text-shadow: 1px 0 var(--color-info-light); }
+  100% { transform: translate(0); text-shadow: none; }
+}
+.glitch-once { animation: syauqi-glitch 0.45s steps(2, end) 1; }
+
+/* ---- Scrollbar -------------------------------------------- */
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-abyss); }
+::-webkit-scrollbar-thumb { background: var(--color-mist); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ghost); }
+
+/* ---- Misc helpers ----------------------------------------- */
+
+.divider { border: none; border-top: var(--border-default); margin: var(--space-4) 0; }
+.muted { color: var(--color-ash); }
+.faint { color: var(--color-ghost); }
+[x-cloak] { display: none !important; }
